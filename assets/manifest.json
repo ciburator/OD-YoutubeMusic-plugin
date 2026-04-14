@@ -1,0 +1,133 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Play/Pause",
+      "States": [
+        {
+          "Image": "images/actionDefaultImage",
+          "TitleAlignment": "middle",
+          "FontSize": "16"
+        },
+        {
+          "Image": "images/actionDefaultImage",
+          "TitleAlignment": "middle",
+          "FontSize": "16"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "Tooltip": "Toggle Play/Pause",
+      "UUID": "com.krusna.ytmusic.playpause"
+    },
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Stop",
+      "States": [
+        {
+          "Image": "images/actionDefaultImage",
+          "TitleAlignment": "middle",
+          "FontSize": "16"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "Tooltip": "Stop playback",
+      "UUID": "com.krusna.ytmusic.stop"
+    },
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Next",
+      "States": [
+        {
+          "Image": "images/actionDefaultImage",
+          "TitleAlignment": "middle",
+          "FontSize": "16"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "Tooltip": "Next song",
+      "UUID": "com.krusna.ytmusic.next"
+    },
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Previous",
+      "States": [
+        {
+          "Image": "images/actionDefaultImage",
+          "TitleAlignment": "middle",
+          "FontSize": "16"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "Tooltip": "Previous song",
+      "UUID": "com.krusna.ytmusic.previous"
+    },
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Like",
+      "States": [
+        {
+          "Image": "images/actionDefaultImage",
+          "TitleAlignment": "middle",
+          "FontSize": "16"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "Tooltip": "Like song",
+      "UUID": "com.krusna.ytmusic.like"
+    },
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Dislike",
+      "States": [
+        {
+          "Image": "images/actionDefaultImage",
+          "TitleAlignment": "middle",
+          "FontSize": "16"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "Tooltip": "Dislike song",
+      "UUID": "com.krusna.ytmusic.dislike"
+    },
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Song Info",
+      "States": [
+        {
+          "Image": "images/actionDefaultImage",
+          "TitleAlignment": "middle",
+          "FontSize": "16"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "Tooltip": "Show current song info",
+      "UUID": "com.krusna.ytmusic.songinfo"
+    }
+  ],
+	"Category": "Youtube music",
+	"CategoryIcon": "images/category/categoryIcon",
+	"Disabled":  false,
+	"Author": "Evaldas Krušna",
+	"CodePathWin": "OD_YoutubeMusic_plugin.exe",
+	"CodePathMac":  "OD_YoutubeMusic_plugin",
+  "PropertyInspectorPath": "property_inspector/property_inspector.html",
+  "Description": "Youtube music control app, works via api endpoints. Need enabled plugin \"Api server\"",
+  "Name": "Youtube music plugin",
+  "Icon": "images/pluginIcon",
+  "URL": "https://www.elgato.com/gaming/stream-deck",
+  "Version": "1.0",
+	"SDKVersion": 2,
+	"Software": {
+		"MinimumVersion":  "4.1"
+	},
+	"OS": [
+    {
+        "Platform": "mac",
+        "MinimumVersion" : "10.11"
+    },
+    {
+        "Platform": "windows",
+        "MinimumVersion" : "10"
+    }
+  ]
+}
