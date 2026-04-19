@@ -104,30 +104,28 @@
       "UUID": "dev.evaldas.ytmusic.songinfo"
     }
   ],
-	"Category": "Youtube music",
-	"CategoryIcon": "images/category/categoryIcon",
-	"Disabled":  false,
-	"Author": "Evaldas Krušna",
-	"CodePathWin": "OD_YoutubeMusic_plugin.exe",
-	"CodePathMac":  "OD_YoutubeMusic_plugin",
-  "PropertyInspectorPath": "property_inspector/property_inspector.html",
-  "Description": "Youtube music control app, works via api endpoints. Need enabled plugin \"Api server\"",
   "Name": "Youtube music plugin",
+  "Author": "Evaldas Krušna",
   "Icon": "images/pluginIcon",
+  "Category": "Music",
+  "CategoryIcon": "images/category/categoryIcon",
+  "Description": "Youtube music control app, works via api endpoints. Need enabled plugin \"Api server\"",
+  "CodePath": "OD_YoutubeMusic_plugin",
   "URL": "https://www.elgato.com/gaming/stream-deck",
   "Version": "1.0",
-	"SDKVersion": 2,
-	"Software": {
-		"MinimumVersion":  "4.1"
-	},
-	"OS": [
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "4.1"
+  },
+  "ApplicationsToMonitor": {
+    "windows": [
+      "OD_YoutubeMusic_plugin.exe"
+    ]
+  },
+  "OS": [
     {
-        "Platform": "mac",
-        "MinimumVersion" : "10.11"
-    },
-    {
-        "Platform": "windows",
-        "MinimumVersion" : "10"
+      "Platform": "windows",
+      "MinimumVersion": "10"
     }
   ]
 }

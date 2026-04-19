@@ -49,11 +49,6 @@
     <!-- Property Inspector Files -->
 
     <!-- Build Helper -->
-    <ItemGroup>
-        <Content Include="OD_YoutubeMusic_plugin.cmd">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-        </Content>
-    </ItemGroup>
 
     <!-- Include the README.md as part of the project for easy reference -->
     <ItemGroup>
@@ -70,6 +65,9 @@
         <None Update="RegisterPluginAndStartStreamDeck.sh">
             <CopyToOutputDirectory>Never</CopyToOutputDirectory>
         </None>
+    </ItemGroup>
+    <ItemGroup>
+      <Folder Include="build\" />
     </ItemGroup>
 
 </Project>

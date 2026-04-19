@@ -10,7 +10,7 @@ SET CONFIG=Release
 :: Auto-resolve paths relative to this script
 SET SCRIPT_DIR=%~dp0
 SET ASSETS_DIR=%SCRIPT_DIR%assets
-SET BUILD_DIR=%SCRIPT_DIR%build\%PLUGIN_UUID%.sdPlugin
+SET BUILD_DIR=%SCRIPT_DIR%publish\%PLUGIN_UUID%.sdPlugin
 SET PLUGIN_INSTALL_DIR=%APPDATA%\opendeck\plugins\%PLUGIN_UUID%.sdPlugin
 
 echo.
