@@ -1,107 +1,107 @@
 {
   "Actions": [
     {
-      "Icon": "images/actionIcon",
+      "Icon": "images/Play",
       "Name": "Play/Pause",
       "States": [
         {
-          "Image": "images/actionDefaultImage",
+          "Image": "images/Play",
           "TitleAlignment": "middle",
           "FontSize": "16"
         },
         {
-          "Image": "images/actionDefaultImage",
+          "Image": "images/Pause",
           "TitleAlignment": "middle",
           "FontSize": "16"
         }
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Toggle Play/Pause",
-      "UUID": "com.krusna.ytmusic.playpause"
+      "UUID": "dev.evaldas.ytmusic.playpause"
     },
     {
-      "Icon": "images/actionIcon",
+      "Icon": "images/Stop",
       "Name": "Stop",
       "States": [
         {
-          "Image": "images/actionDefaultImage",
+          "Image": "images/Stop",
           "TitleAlignment": "middle",
           "FontSize": "16"
         }
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Stop playback",
-      "UUID": "com.krusna.ytmusic.stop"
+      "UUID": "dev.evaldas.ytmusic.stop"
     },
     {
-      "Icon": "images/actionIcon",
+      "Icon": "images/Next",
       "Name": "Next",
       "States": [
         {
-          "Image": "images/actionDefaultImage",
+          "Image": "images/Next",
           "TitleAlignment": "middle",
           "FontSize": "16"
         }
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Next song",
-      "UUID": "com.krusna.ytmusic.next"
+      "UUID": "dev.evaldas.ytmusic.next"
     },
     {
-      "Icon": "images/actionIcon",
+      "Icon": "images/Previous",
       "Name": "Previous",
       "States": [
         {
-          "Image": "images/actionDefaultImage",
+          "Image": "images/Previous",
           "TitleAlignment": "middle",
           "FontSize": "16"
         }
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Previous song",
-      "UUID": "com.krusna.ytmusic.previous"
+      "UUID": "dev.evaldas.ytmusic.previous"
     },
     {
-      "Icon": "images/actionIcon",
+      "Icon": "images/Like",
       "Name": "Like",
       "States": [
         {
-          "Image": "images/actionDefaultImage",
+          "Image": "images/Like",
           "TitleAlignment": "middle",
           "FontSize": "16"
         }
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Like song",
-      "UUID": "com.krusna.ytmusic.like"
+      "UUID": "dev.evaldas.ytmusic.like"
     },
     {
-      "Icon": "images/actionIcon",
+      "Icon": "images/Dislike",
       "Name": "Dislike",
       "States": [
         {
-          "Image": "images/actionDefaultImage",
+          "Image": "images/Dislike",
           "TitleAlignment": "middle",
           "FontSize": "16"
         }
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Dislike song",
-      "UUID": "com.krusna.ytmusic.dislike"
+      "UUID": "dev.evaldas.ytmusic.dislike"
     },
     {
-      "Icon": "images/actionIcon",
+      "Icon": "images/SongInfo",
       "Name": "Song Info",
       "States": [
         {
-          "Image": "images/actionDefaultImage",
+          "Image": "images/SongInfo",
           "TitleAlignment": "middle",
           "FontSize": "16"
         }
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Show current song info",
-      "UUID": "com.krusna.ytmusic.songinfo"
+      "UUID": "dev.evaldas.ytmusic.songinfo"
     }
   ],
 	"Category": "Youtube music",

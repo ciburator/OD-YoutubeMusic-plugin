@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using StreamDeckLib;
 using StreamDeckLib.Messages;
 
-[ActionUuid(Uuid = "com.krusna.ytmusic.songinfo")]
+[ActionUuid(Uuid = "dev.evaldas.ytmusic.songinfo")]
 public class SongInfoAction : YoutubeMusicActionBase
 {
     public override async Task OnKeyUp(StreamDeckEventPayload args)

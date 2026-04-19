@@ -4,9 +4,14 @@ using System.Threading.Tasks;
 using StreamDeckLib;
 using StreamDeckLib.Messages;
 
-[ActionUuid(Uuid = "com.krusna.ytmusic.playpause")]
+[ActionUuid(Uuid = "dev.evaldas.ytmusic.playpause")]
 public class PlayPauseAction : YoutubeMusicActionBase
 {
+    public override Task OnKeyDown(StreamDeckEventPayload args)
+    {
+        return base.OnKeyDown(args);
+    }
+
     public override async Task OnKeyUp(StreamDeckEventPayload args)
     {
         await PostAsync("/toggle-play");

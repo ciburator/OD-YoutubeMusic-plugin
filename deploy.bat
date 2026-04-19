@@ -2,7 +2,7 @@
 SETLOCAL
 
 :: ===================== CONFIGURATION =====================
-SET PLUGIN_UUID=com.krusna.ytmusic
+SET PLUGIN_UUID=dev.evaldas.ytmusic
 SET RUNTIME=win-x64
 SET CONFIG=Release
 :: =========================================================
@@ -49,7 +49,7 @@ IF ERRORLEVEL 1 (
 )
 
 echo [5/5] Restarting OpenDeck...
-start "" "%LOCALAPPDATA%\Programs\OpenDeck\OpenDeck.exe"
+start "" "%LOCALAPPDATA%\OpenDeck\OpenDeck.exe"
 
 echo.
 echo Done! Plugin deployed to:

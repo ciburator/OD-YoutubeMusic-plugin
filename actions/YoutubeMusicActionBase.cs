@@ -8,7 +8,7 @@ using Newtonsoft.Json;
 using Models;
 using StreamDeckLib;
 
-public abstract class YoutubeMusicActionBase : BaseStreamDeckActionWithSettingsModel<YoutubeMusicSettingsModel>
+public abstract class YoutubeMusicActionBase : BaseStreamDeckActionWithSettingsModel<SettingsModel>
 {
     private static readonly HttpClient HttpClient = new HttpClient();
 
