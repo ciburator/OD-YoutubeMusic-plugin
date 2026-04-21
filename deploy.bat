@@ -2,7 +2,7 @@
 SETLOCAL
 
 :: ===================== CONFIGURATION =====================
-SET PLUGIN_UUID=dev.evaldas.ytmusic
+SET PLUGIN_UUID=dev.krusna.ytmusic
 SET RUNTIME=win-x64
 SET CONFIG=Release
 :: =========================================================
@@ -20,6 +20,9 @@ taskkill /f /im streamdeck.exe 2>nul
 timeout /t 2 >nul
 
 echo [2/5] Building plugin...
+
+rmdir /s /q %SCRIPT_DIR%publish
+
 dotnet publish ^
   -c %CONFIG% ^
   -r %RUNTIME% ^

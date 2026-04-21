@@ -1,6 +1,9 @@
-﻿namespace OD_YoutubeMusic_plugin.Models;
+﻿using Newtonsoft.Json;
 
-public abstract class SettingsModel
+namespace OD_YoutubeMusic_plugin.Models;
+
+public class SettingsModel
 {
-    public string Port { get; set; } = "26538";
+    [JsonProperty("port")]
+    public int? Port { get; set; } = 26538;
 }

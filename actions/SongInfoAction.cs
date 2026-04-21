@@ -1,41 +1,40 @@
-﻿namespace OD_YoutubeMusic_plugin.actions;
-
 using System.Threading.Tasks;
-using StreamDeckLib;
-using StreamDeckLib.Messages;
 
-[ActionUuid(Uuid = "dev.evaldas.ytmusic.songinfo")]
+namespace OD_YoutubeMusic_plugin.actions;
+
+using BarRaider.SdTools;
+
+[PluginActionId("dev.krusna.ytmusic.songinfo")]
 public class SongInfoAction : YoutubeMusicActionBase
 {
-    public override async Task OnKeyUp(StreamDeckEventPayload args)
+    public SongInfoAction(ISDConnection connection, InitialPayload payload)
+        : base(connection, payload)
     {
-        await UpdateInfo(args);
+        _ = UpdateInfo();
     }
 
-    public override async Task OnWillAppear(StreamDeckEventPayload args)
+    public override void KeyPressed(KeyPayload payload)
     {
-        await base.OnWillAppear(args);
-        await UpdateInfo(args);
+        return;
     }
 
-    private async Task UpdateInfo(StreamDeckEventPayload args)
+    public override void KeyReleased(KeyPayload payload)
     {
-        var info = await GetAsync<SongInfoResponse>("/song");
+        return;
+    }
+
+    public async override void OnTick()
+    {
+        await UpdateInfo();
+    }
+
+    private async Task UpdateInfo()
+    {
+        var info = await MusicPlayerService.GetSongInfo();
+        
         if (info != null)
-        {
-            var title = info.Title ?? "No Title";
-            var artist = info.Artist ?? "No Artist";
-            await Manager.SetTitleAsync(args.context, $"{title}\n{artist}");
-        }
+            await Connection.SetTitleAsync($"{info.Title ?? "No Title"}\n{info.Artist ?? "No Artist"}");
         else
-        {
-            await Manager.SetTitleAsync(args.context, "No Music");
-        }
-    }
-
-    private class SongInfoResponse
-    {
-        public string Title { get; set; }
-        public string Artist { get; set; }
+            await Connection.SetTitleAsync("No Music");
     }
 }

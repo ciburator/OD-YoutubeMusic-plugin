@@ -17,21 +17,8 @@
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Toggle Play/Pause",
-      "UUID": "dev.evaldas.ytmusic.playpause"
-    },
-    {
-      "Icon": "images/Stop",
-      "Name": "Stop",
-      "States": [
-        {
-          "Image": "images/Stop",
-          "TitleAlignment": "middle",
-          "FontSize": "16"
-        }
-      ],
-      "SupportedInMultiActions": true,
-      "Tooltip": "Stop playback",
-      "UUID": "dev.evaldas.ytmusic.stop"
+      "UUID": "dev.krusna.ytmusic.playpause",
+      "PropertyInspectorPath": "property_inspector/property_inspector.html"
     },
     {
       "Icon": "images/Next",
@@ -45,7 +32,8 @@
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Next song",
-      "UUID": "dev.evaldas.ytmusic.next"
+      "UUID": "dev.krusna.ytmusic.next",
+      "PropertyInspectorPath": "property_inspector/property_inspector.html"
     },
     {
       "Icon": "images/Previous",
@@ -59,7 +47,8 @@
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Previous song",
-      "UUID": "dev.evaldas.ytmusic.previous"
+      "UUID": "dev.krusna.ytmusic.previous",
+      "PropertyInspectorPath": "property_inspector/property_inspector.html"
     },
     {
       "Icon": "images/Like",
@@ -73,7 +62,8 @@
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Like song",
-      "UUID": "dev.evaldas.ytmusic.like"
+      "UUID": "dev.krusna.ytmusic.like",
+      "PropertyInspectorPath": "property_inspector/property_inspector.html"
     },
     {
       "Icon": "images/Dislike",
@@ -87,7 +77,8 @@
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Dislike song",
-      "UUID": "dev.evaldas.ytmusic.dislike"
+      "UUID": "dev.krusna.ytmusic.dislike",
+      "PropertyInspectorPath": "property_inspector/property_inspector.html"
     },
     {
       "Icon": "images/SongInfo",
@@ -101,7 +92,8 @@
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Show current song info",
-      "UUID": "dev.evaldas.ytmusic.songinfo"
+      "UUID": "dev.krusna.ytmusic.songinfo",
+      "PropertyInspectorPath": "property_inspector/property_inspector.html"
     }
   ],
   "Name": "Youtube music plugin",
@@ -110,17 +102,12 @@
   "Category": "Music",
   "CategoryIcon": "images/category/categoryIcon",
   "Description": "Youtube music control app, works via api endpoints. Need enabled plugin \"Api server\"",
-  "CodePath": "OD_YoutubeMusic_plugin",
+  "CodePath": "dev.krusna.ytmusic",
   "URL": "https://www.elgato.com/gaming/stream-deck",
   "Version": "1.0",
   "SDKVersion": 2,
   "Software": {
     "MinimumVersion": "4.1"
-  },
-  "ApplicationsToMonitor": {
-    "windows": [
-      "OD_YoutubeMusic_plugin.exe"
-    ]
   },
   "OS": [
     {

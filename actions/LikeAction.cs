@@ -1,15 +1,15 @@
-﻿using System.Threading.Tasks;
-using StreamDeckLib;
-using StreamDeckLib.Messages;
+using BarRaider.SdTools;
 
 namespace OD_YoutubeMusic_plugin.actions;
 
-[ActionUuid(Uuid = "dev.evaldas.ytmusic.like")]
-public class LikeAction : YoutubeMusicActionBase
+[PluginActionId("dev.krusna.ytmusic.like")]
+public class LikeAction(ISDConnection connection, InitialPayload payload) : YoutubeMusicActionBase(connection, payload)
 {
-    public override async Task OnKeyUp(StreamDeckEventPayload args)
+    public override void KeyPressed(KeyPayload payload) { }
+
+    public override async void KeyReleased(KeyPayload payload)
     {
-        await PostAsync("/like");
-        await Manager.ShowOkAsync(args.context);
+        await MusicPlayerService.Like();
+        await Connection.ShowOk();
     }
 }

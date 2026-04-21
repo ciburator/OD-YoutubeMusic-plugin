@@ -1,58 +1,46 @@
-﻿namespace OD_YoutubeMusic_plugin.actions;
+namespace OD_YoutubeMusic_plugin.actions;
 
-using System;
-using System.Net.Http;
-using System.Text;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+using BarRaider.SdTools;
+using Microsoft.Extensions.Configuration;
 using Models;
-using StreamDeckLib;
+using services;
+using Serilog;
 
-public abstract class YoutubeMusicActionBase : BaseStreamDeckActionWithSettingsModel<SettingsModel>
+public abstract class YoutubeMusicActionBase : KeypadBase
 {
-    private static readonly HttpClient HttpClient = new HttpClient();
-
-    private string GetBaseUrl()
+    private SettingsModel Settings { get; }
+    protected IMusicPlayerService MusicPlayerService { get; private set; }
+    
+    protected YoutubeMusicActionBase(ISDConnection connection, 
+        InitialPayload payload) : base(connection, payload)
     {
-        var port = SettingsModel.Port ?? "26538";
-        return $"http://localhost:{port}/api/v1";
+        Settings = payload.Settings?.ToObject<SettingsModel>() ?? new SettingsModel();
+        
+        var configuration = new ConfigurationBuilder()
+            .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+            .Build();
+        
+        var logger = new LoggerConfiguration()
+            .ReadFrom.Configuration(configuration)
+            .CreateLogger();
+        
+        MusicPlayerService = new MusicPlayerService(logger, null, Settings.Port);
+    }
+    
+    public override void ReceivedSettings(ReceivedSettingsPayload payload)
+    {
+        Tools.AutoPopulateSettings(Settings, payload.Settings);
     }
 
-    protected async Task<bool> PostAsync(string endpoint, object data = null)
+    public override void ReceivedGlobalSettings(ReceivedGlobalSettingsPayload payload)
     {
-        try
-        {
-            var url = $"{GetBaseUrl()}/{endpoint.TrimStart('/')}";
-            var content = data != null 
-                ? new StringContent(JsonConvert.SerializeObject(data), Encoding.UTF8, "application/json") 
-                : null;
-                
-            var response = await HttpClient.PostAsync(url, content);
-            return response.IsSuccessStatusCode;
-        }
-        catch (Exception ex)
-        {
-            // In a real plugin we might log this
-            return false;
-        }
     }
 
-    protected async Task<T> GetAsync<T>(string endpoint)
+    public override void OnTick()
     {
-        try
-        {
-            var url = $"{GetBaseUrl()}/{endpoint.TrimStart('/')}";
-            var response = await HttpClient.GetAsync(url);
-            if (response.IsSuccessStatusCode)
-            {
-                var json = await response.Content.ReadAsStringAsync();
-                return JsonConvert.DeserializeObject<T>(json);
-            }
-        }
-        catch
-        {
-            // Ignore
-        }
-        return default;
+    }
+
+    public override void Dispose()
+    {
     }
 }

@@ -1,44 +1,41 @@
-﻿namespace OD_YoutubeMusic_plugin.actions;
+namespace OD_YoutubeMusic_plugin.actions;
 
 using System.Threading.Tasks;
-using StreamDeckLib;
-using StreamDeckLib.Messages;
+using BarRaider.SdTools;
 
-[ActionUuid(Uuid = "dev.evaldas.ytmusic.playpause")]
+[PluginActionId("dev.krusna.ytmusic.playpause")]
 public class PlayPauseAction : YoutubeMusicActionBase
 {
-    public override Task OnKeyDown(StreamDeckEventPayload args)
+    private bool IsPaused { get; set; } = true;
+    public PlayPauseAction(ISDConnection connection, InitialPayload payload)
+        : base(connection, payload)
     {
-        return base.OnKeyDown(args);
+        _ = UpdateState();
     }
 
-    public override async Task OnKeyUp(StreamDeckEventPayload args)
+    public override void KeyPressed(KeyPayload payload) { }
+
+    public override async void KeyReleased(KeyPayload payload)
     {
-        await PostAsync("/toggle-play");
-        await UpdateState(args);
+        await MusicPlayerService.TogglePlay();
+        await UpdateState();
     }
 
-    public override async Task OnWillAppear(StreamDeckEventPayload args)
+    private async Task UpdateState()
     {
-        await base.OnWillAppear(args);
-        await UpdateState(args);
-    }
+        int retryCount = 0;
 
-    private async Task UpdateState(StreamDeckEventPayload args)
-    {
-        var info = await GetAsync<SongInfoResponse>("/song");
-        if (info != null)
+        while (retryCount++ < 3)
         {
-            // State 0 is Play (not paused), State 1 is Pause (paused)
-            // Actually usually State 0 is default. Let's say 0 is Pause and 1 is Play.
-            // If isPaused is true, we want to show "Play" button (State 0).
-            // If isPaused is false, we want to show "Pause" button (State 1).
-            await Manager.SetStateAsync(args.context, info.IsPaused ? 0 : 1);
+            var info = await MusicPlayerService.GetSongInfo();
+            if (info != null && info.IsPaused != IsPaused)
+            {
+                this.IsPaused = info.IsPaused;
+                await Connection.SetStateAsync(IsPaused ? 0u : 1u);
+                break;
+            }
+            
+            System.Threading.Thread.Sleep(100);
         }
-    }
-
-    private class SongInfoResponse
-    {
-        public bool IsPaused { get; set; }
     }
 }

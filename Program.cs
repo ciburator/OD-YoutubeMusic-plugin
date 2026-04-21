@@ -1,15 +1,17 @@
-﻿namespace OD_YoutubeMusic_plugin;
+using BarRaider.SdTools;
+using System.Threading;
+using System.Diagnostics;
 
-using StreamDeckLib;
-using System.Threading.Tasks;
+namespace OD_YoutubeMusic_plugin;
 
 class Program
 {
-    static async Task Main(string[] args)
+    static void Main(string[] args)
     {
-        using var config = StreamDeckLib.Config.ConfigurationBuilder.BuildDefaultConfiguration(args);
-        await ConnectionManager.Initialize(args, config.LoggerFactory)
-            .RegisterAllActions(typeof(Program).Assembly)
-            .StartAsync();
+        int timeout = 30;
+        while (!Debugger.IsAttached && timeout-- > 0)
+            Thread.Sleep(1000);
+
+        SDWrapper.Run(args);
     }
 }

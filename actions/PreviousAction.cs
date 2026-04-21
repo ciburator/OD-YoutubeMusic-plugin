@@ -1,15 +1,18 @@
-﻿using System.Threading.Tasks;
-using StreamDeckLib;
-using StreamDeckLib.Messages;
+﻿using BarRaider.SdTools;
 
 namespace OD_YoutubeMusic_plugin.actions;
 
-[ActionUuid(Uuid = "dev.evaldas.ytmusic.previous")]
+[PluginActionId("dev.krusna.ytmusic.previous")]
 public class PreviousAction : YoutubeMusicActionBase
 {
-    public override async Task OnKeyUp(StreamDeckEventPayload args)
+    public PreviousAction(ISDConnection connection, InitialPayload payload)
+        : base(connection, payload) { }
+
+    public override void KeyPressed(KeyPayload payload) { }
+
+    public override async void KeyReleased(KeyPayload payload)
     {
-        await PostAsync("/previous");
-        await Manager.ShowOkAsync(args.context);
+        await MusicPlayerService.PreviousSong();
+        await Connection.ShowOk();
     }
 }

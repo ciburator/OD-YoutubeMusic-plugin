@@ -1,15 +1,16 @@
-﻿namespace OD_YoutubeMusic_plugin.actions;
+using BarRaider.SdTools;
 
-using System.Threading.Tasks;
-using StreamDeckLib;
-using StreamDeckLib.Messages;
+namespace OD_YoutubeMusic_plugin.actions;
 
-[ActionUuid(Uuid = "dev.evaldas.ytmusic.dislike")]
-public class DislikeAction : YoutubeMusicActionBase
+[PluginActionId("dev.krusna.ytmusic.dislike")]
+public class DislikeAction(ISDConnection connection, InitialPayload payload)
+    : YoutubeMusicActionBase(connection, payload)
 {
-    public override async Task OnKeyUp(StreamDeckEventPayload args)
+    public override void KeyPressed(KeyPayload payload) { }
+
+    public override async void KeyReleased(KeyPayload payload)
     {
-        await PostAsync("/dislike");
-        await Manager.ShowOkAsync(args.context);
+        await MusicPlayerService.Dislike();
+        await Connection.ShowOk();
     }
 }

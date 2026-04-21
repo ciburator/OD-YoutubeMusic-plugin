@@ -10,6 +10,8 @@
         <!-- At this time, the only platforms we are really targetting, and supported by the Stream Deck SDK are Windows and macOS  -->
         <RuntimeIdentifiers Condition="'$(Configuration)'=='Release' ">win-x64;osx-x64</RuntimeIdentifiers>
         <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+        <AssemblyName>dev.krusna.ytmusic</AssemblyName>
+        <ImplicitUsings>disable</ImplicitUsings>
     </PropertyGroup>
 
     <!-- Post build event scripts that deploy to stream deck -->
@@ -19,19 +21,16 @@
 
     <!--Dependencies-->
     <ItemGroup>
+        <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
         <PackageReference Include="StreamDeck-Tools" Version="7.0.0" />
-        <PackageReference Include="StreamDeckLib" Version="0.5.2040" />
-        <PackageReference Include="StreamDeckLib.Config" Version="0.5.2040" />
         <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.5" />
         <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.5" />
         <PackageReference Include="Serilog.Settings.Configuration" Version="10.0.0" />
-        <PackageReference Include="McMaster.Extensions.CommandLineUtils" Version="5.1.0" />
         <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.5" />
         <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
         <PackageReference Include="Serilog" Version="4.3.1" />
         <PackageReference Include="Serilog.Extensions.Logging" Version="10.0.0" />
         <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
-        <PackageReference Include="System.Net.WebSockets" Version="4.3.0"/>
     </ItemGroup>
 
     <!--Deployment files that must go with the build executable -->
@@ -65,9 +64,6 @@
         <None Update="RegisterPluginAndStartStreamDeck.sh">
             <CopyToOutputDirectory>Never</CopyToOutputDirectory>
         </None>
-    </ItemGroup>
-    <ItemGroup>
-      <Folder Include="build\" />
     </ItemGroup>
 
 </Project>
