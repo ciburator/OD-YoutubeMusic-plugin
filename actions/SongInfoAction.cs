@@ -10,7 +10,7 @@ public class SongInfoAction : YoutubeMusicActionBase
     public SongInfoAction(ISDConnection connection, InitialPayload payload)
         : base(connection, payload)
     {
-        _ = UpdateInfo();
+        _ = RunSafe(UpdateInfo);
     }
 
     public override void KeyPressed(KeyPayload payload)
@@ -25,7 +25,7 @@ public class SongInfoAction : YoutubeMusicActionBase
 
     public async override void OnTick()
     {
-        await UpdateInfo();
+        await RunSafe(UpdateInfo);
     }
 
     private async Task UpdateInfo()

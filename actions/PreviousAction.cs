@@ -1,4 +1,5 @@
-﻿using BarRaider.SdTools;
+using BarRaider.SdTools;
+using OD_YoutubeMusic_plugin.services;
 
 namespace OD_YoutubeMusic_plugin.actions;
 
@@ -8,11 +9,12 @@ public class PreviousAction : YoutubeMusicActionBase
     public PreviousAction(ISDConnection connection, InitialPayload payload)
         : base(connection, payload) { }
 
+    protected override KeyIcon? StaticIcon => KeyIcon.Previous;
+
     public override void KeyPressed(KeyPayload payload) { }
 
     public override async void KeyReleased(KeyPayload payload)
     {
-        await MusicPlayerService.PreviousSong();
-        await Connection.ShowOk();
+        await ExecuteCommand(() => MusicPlayerService.PreviousSong());
     }
 }

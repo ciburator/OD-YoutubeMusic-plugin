@@ -1,4 +1,4 @@
-﻿using BarRaider.SdTools;
+using BarRaider.SdTools;
 
 namespace OD_YoutubeMusic_plugin.actions;
 
@@ -8,7 +8,7 @@ public class ToggleMuteAction(
 {
     public async override void KeyPressed(KeyPayload payload)
     {
-        await MusicPlayerService.ToggleMute();
+        await ExecuteCommand(() => MusicPlayerService.ToggleMute(), showOk: false);
     }
 
     public override void KeyReleased(KeyPayload payload)

@@ -1,119 +1,90 @@
-# Working With This Template
+# YouTube Music Plugin for Ajazz AKP153E
 
-## Welcome
+A Stream Deck-style plugin that turns the keys of an **Ajazz AKP153E** (15-key) into a remote control for the
+[YouTube Music desktop app](https://github.com/th-ch/youtube-music). It is written in C# (.NET 8) on top of
+[BarRaider's `StreamDeck-Tools`](https://github.com/BarRaider/streamdeck-tools) and is deployed to
+[OpenDeck](https://github.com/nekename/OpenDeck), which runs Stream Deck plugins on non-Elgato devices.
 
-Congratulations! You've just taken the first major step in writing a custom plugin for the [Elgato Stream Deck][Stream Deck].
+The plugin does not touch the browser or the app UI. It talks to the app's local HTTP API (`/api/v1/...`).
 
-## State of Things
+## Actions
 
-Within the directory from which you are reading this file, there exist a few other necessary files. These are:
+| Action | What it does | Key feedback |
+|---|---|---|
+| **Play/Pause** | Toggles playback | Icon follows the real player state (play / pause) |
+| **Next** | Next song | Tick on success, alert if the request failed |
+| **Previous** | Previous song | Tick on success, alert if the request failed |
+| **Like** | Likes / un-likes the current song | Icon shows whether the current song is liked |
+| **Dislike** | Dislikes the current song | Tick on success, alert if the request failed |
+| **Song Panel** | Place on three vertically stacked keys (e.g. the display-only strip): top = title, middle = artist, bottom = views, elapsed/total time and a progress bar | Long title/artist scroll horizontally |
+| **Song Info** | Shows title and artist of the current song | Updates on every tick, shows "No Music" when nothing is playing |
 
-* `OD_YoutubeMusic_plugin.csproj`: The C# project file used to build the plugin
-* `Program.cs`: The code for the application which will be called by the [Stream Deck software][] when loading and running your plugin.
-* `DefaultPluginAction.cs`: The file in which the functionality of the first (default) action for the plugin will be written. This file provides a basic implementation of an action for your plugin, following a pattern which can be repeated.
+Play/Pause, Like and Song Info are kept in sync by polling, so changes made elsewhere (in the app itself, from
+another key, when a track ends or changes) show up on the device.
 
-## What's Next?
+## Requirements
 
-### First, a Word of Caution
+- Ajazz AKP153E, set up in OpenDeck
+- YouTube Music desktop app with the **API Server** plugin enabled (default port `26538`)
+- Windows 10+ (the plugin is built for `win-x64`)
+- .NET 8 SDK to build it
 
-Due to the multi-platform target of the [Stream Deck][], when specifying filesystem paths which will be used at runtime (images, other assets), use the POSIX/Unix standard forward slash (`/`) as the directory separator.
+## Settings
 
-**Do this** `path/to/my/assets`
-**Instead of** `path\to\my\assets`
+Each action has a property inspector with two fields (saved per key):
 
-### The `manifest.json` file
+- **API Port** - port of the YouTube Music API server (defaults to `26538`). Used right away, no restart needed.
+- **Icon color** - accent color of the key icons and the Song Panel progress bar (defaults to red `#E53935`).
 
-The [`manifest.json` file][Manifest File] (also referred to as the *manifest* or *manifest file*) is the mechanism used by the [Stream Deck SDK][] to uniquely identify plugins, their actions and other parameters.
+All key icons share one style (rounded tile + simple glyph) and are drawn by the plugin in the chosen color
+(`services/IconRenderer.cs`), so play/pause and liked/not liked always match the real player state. The PNGs in
+`assets/images` are only defaults for the action list, generated with the same renderer.
 
-Your first step should set a value for both the **Author** and the **URL** values, representing you and your plugin.
+Logging is configured in `appsettings.json` (Serilog, console + `log/plugin.log`, rolling daily).
 
-### Images and Other Assets
+## Build and install
 
-The following are the base set of images/icons which are needed for the plugin. While defaults have been provided, they should be changed to help distinguish your plugin and its action(s) from others.
+`deploy.bat` publishes a self-contained single-file release build, copies `assets/` (manifest, images,
+property inspector) next to it and installs it into `%APPDATA%\opendeck\plugins\dev.krusna.ytmusic.sdPlugin`,
+restarting OpenDeck. `deploy-debug.bat` does the same with the Debug configuration.
 
-Unless otherwise noted, image assets should all be in the "Portable Network Graphics" (PNG) format.
+```
+deploy.bat
+```
 
-*Note:* While all efforts have been made to ensure the correctness of this information, please refer to the official [Style Guide][] and [Manifest file definition][Manifest File]  for the latest and most up-to-date information.
+Then add the actions from the **Youtube music plugin** category in OpenDeck to the keys of the device.
 
------
+## Project layout
 
-#### Category Icon (*a.k.a. Plugin Icon*)
+```
+actions/    one class per key action; YoutubeMusicActionBase holds the shared behavior
+services/   MusicPlayerService (HTTP client for the API), MusicPlayerServiceProvider (one service per port),
+            CachedValue (short-lived cache that lets all keys share a single request)
+models/     API response models and the settings model
+assets/     manifest.json, key icons, property inspector
+```
 
-**Path to property in manifest.json file:** `Icon`
+### How state stays correct
 
-##### Purpose
+- All actions share one `MusicPlayerService` per port, and its reads (`/song`, `/like-state`) are cached for 500 ms.
+  Many keys polling at once result in only one request per endpoint.
+- Any command (play, like, next, ...) clears that cache, so the read that follows a key press is always fresh.
+- Stream Deck flips a two-state key by itself when it is pressed. Play/Pause and Like therefore push the real state
+  again after every press, instead of trusting what was shown before.
+- A failed read of the like state is ignored (the icon stays as it was) instead of being shown as "not liked".
+- Handlers are wrapped so an exception in an `async void` handler is logged instead of crashing the plugin.
 
-The category icon, identified by the **Icon** property in the *manifest*, is the primary visual identifier for your plugin. It is also used to display information about your plugin in the **More Actions...** list, which displays the list of available plugins to download to uses, as well as the category (group) icon in the **Actions** list if your plugin supports more than a single action.
+### Adding an action
 
-##### Specifications
+1. Add a class that inherits `YoutubeMusicActionBase` with a `[PluginActionId("dev.krusna.ytmusic.<name>")]`.
+2. Use `ExecuteCommand(...)` for one-shot commands (shows tick or alert) and `RunSafe(...)` around any other
+   `async void` work.
+3. Add the action, with the same UUID, to `assets/manifest.json`, and put its icons in `assets/images/`.
 
-The **Icon** property in the *manifest* represents the base file name of the image, without a file extension. For example, if your icon's file name is `myPluginIcon.png`, you would set the value as `myPluginIcon`.
+## Notes
 
-There are two of these files necessary. A default one for a regular, non-scaled (high-DPI) display, and another for scaled display. The default icon should be 28 pixels squared (28x28px), and named with the base file name and extension. i.e. `_PluginName_.png`.
-
-The other file, for high-DPI displayes, must be 56 pixels squared (56x56px), and the value `@2x` appended to the file name, before the extension. i.e. `_PluginName_@2x.png`
-
------
-
-#### Action Image (Icon)
-
-**Path to property in manifest.json file:** `Actions[x].Icon`
-
-##### Purpose
-
-The action image, for which there is one for each action available from the plugin, is the icon which helps identify the action item in the **Actions** list, within the category (group) defined by your plugin. Just as with the **Category Icon**, when setting its value in the *manifest*, do not specify an extension.
-
-##### Specifications
-
-Each element in the **Actions** element of the *manifest* has an **Icon** property which must be set (which one possible exception - see below). While not strictly necessary, each action should have its own, distinct icon for its visual identity. Per the current specifications, the **Action Image** should be a single color -  <div style="width: 20px;height:20px;background-color:#d8d8d8;display:inline-block"></div> `#d8d8d8` (`rgb(216,216,216)`).
-
-Again, just as with the **Category Icon**, two separate copies of this file are needed, with the same naming rules but different sizes; a default one for a regular, non-scaled (high-DPI) display, and another for scaled display. The default icon should be 20 pixels squared (20x20px), and preferably named in a manner in which it can be easily related to its action, such as `actionIcon.png`. When setting its value in the *manifest*, here too specify only the file name, and do not include the etension.
-
-The other file, for high-DPI displayes, must be 40 pixels squared (40x40px), and the value `@2x` appended to the file name, before the extension. i.e. `actionIcon@2x.png`
-
-##### Exceptions
-
- An **Action** item is not required to have an icon specified (but still can) if its `VisibleInActionList` property in the *manifest* is set to `false`.
-
------
-
-#### Key Icon
-
-**Path to property in manifest.json file:** `Actions[x].States[y].Image`
-
-##### Purpose
-
-The **Key Icon** is the icon which is displayed on the key(s) to which is is assigned on the [Stream Deck][], as well as within the [Stream Deck software][] during configuration. If your action supports multiple states, the **Key Icon** will be displayed when its assigned state is active. Each action hast as least one state, and as of this time, has at most two states.
-
- Once again, just as with the **Category Icon** and **Action Image**, when setting its value in the *manifest*, do not specify an extension.
-
-##### Specifications
-
-Again, just as with the **Category Icon** and the **Action Image**,two separate copies of this file are needed, with the same naming rules but different sizes; a default one for a regular, non-scaled (high-DPI) display, and another for scaled display. The default icon should be 72 pixels squared (72x72px). Again, it should preferably named in a manner in which it can be easily related to either the action or state is represents, such as `actionIconButton.png` or `actionIconActive.png`.
-
-### Can I do any more?
-
-Of course! First, congratulations on getting your first action for your Stream Deck plugin working! To allow your plugin to do more, you will need to create (and implement) a new Action definition. Here is how you do this:
-
-1. Create a new class (in a new file or an existing one), and make sure it inherits from the `BaseStreamDeckAction` class
-e.g.: `internal class MyNextPluginAction : BaseStreamDeckAction`
-2. Implement the required properties and methods, such as `UUID`
-3. Register it with the `ConnectionManager` instance within the `Program.cs` file. Look for the `.RegisterAction(new DefaultPluginAction()` code line, copy it, and change the type `DefaultPluginAction` to your new class' name. From the example in step 1, this would look like `.RegisterAction(new MyNextPluginAction())`.
-4. Add a definition for the new action in the `manifest.json` file, ensuring that the value for the `UUID` field in the manifest matches the `UUID` property of your new class.
-
-That's it! Repeat this process for any additional actions you wish to include and perform as part of your plugin.
-
-
-## References
-Here are some helpful references for both this template and the Stream Deck:
-
-* [Plugin Homepage](https://github.com/FritzAndFriends/StreamDeckToolkit)
-* [Stream Deck Page][Stream Deck]
-* [Stream Deck SDK Documentation][Stream Deck SDK]
-
-<!-- References -->
-[Stream Deck]: https://www.elgato.com/en/gaming/stream-deck "Elgato's Stream Deck landing page for the hardware, software, and SDK"
-[Stream Deck software]: https://www.elgato.com/gaming/downloads "Download the Stream Deck software"
-[Stream Deck SDK]: https://developer.elgato.com/documentation/stream-deck "Elgato's online SDK documentation"
-[Style Guide]: https://developer.elgato.com/documentation/stream-deck/sdk/style-guide/ "The Stream Deck SDK Style Guide"
-[Manifest file]: https://developer.elgato.com/documentation/stream-deck/sdk/manifest "Definition of elements in the manifest.json file"
+- `ToggleMuteAction` exists in code but is not exposed yet: it has no `[PluginActionId]`, no entry in
+  `assets/manifest.json` and no icon.
+- Key icons are 72x72 PNGs; `LikeActive.png` is the liked variant of `Like.png`.
+- `RegisterPluginAndStartStreamDeck.ps1/.sh` are leftovers from the original template and are not used by the
+  OpenDeck deploy scripts.

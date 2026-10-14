@@ -12,4 +12,16 @@ public class SongInfoResponse
 
     [JsonProperty("artist")]
     public string Artist { get; set; }
+
+    [JsonProperty("views")]
+    public long? Views { get; set; }
+
+    [JsonProperty("album")]
+    public string? Album { get; set; }
+
+    [JsonProperty("songDuration")]
+    public double SongDuration { get; set; }
+
+    [JsonProperty("elapsedSeconds")]
+    public double ElapsedSeconds { get; set; }
 }

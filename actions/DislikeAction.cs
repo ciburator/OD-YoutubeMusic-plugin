@@ -1,4 +1,5 @@
 using BarRaider.SdTools;
+using OD_YoutubeMusic_plugin.services;
 
 namespace OD_YoutubeMusic_plugin.actions;
 
@@ -6,11 +7,12 @@ namespace OD_YoutubeMusic_plugin.actions;
 public class DislikeAction(ISDConnection connection, InitialPayload payload)
     : YoutubeMusicActionBase(connection, payload)
 {
+    protected override KeyIcon? StaticIcon => KeyIcon.Dislike;
+
     public override void KeyPressed(KeyPayload payload) { }
 
     public override async void KeyReleased(KeyPayload payload)
     {
-        await MusicPlayerService.Dislike();
-        await Connection.ShowOk();
+        await ExecuteCommand(() => MusicPlayerService.Dislike());
     }
 }

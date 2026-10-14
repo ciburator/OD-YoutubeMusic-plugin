@@ -58,6 +58,11 @@
           "Image": "images/Like",
           "TitleAlignment": "middle",
           "FontSize": "16"
+        },
+        {
+          "Image": "images/LikeActive",
+          "TitleAlignment": "middle",
+          "FontSize": "16"
         }
       ],
       "SupportedInMultiActions": true,
@@ -94,6 +99,21 @@
       "Tooltip": "Show current song info",
       "UUID": "dev.krusna.ytmusic.songinfo",
       "PropertyInspectorPath": "property_inspector/property_inspector.html"
+    },
+    {
+      "Icon": "images/SongInfo",
+      "Name": "Song Panel",
+      "States": [
+        {
+          "Image": "images/SongInfo",
+          "TitleAlignment": "middle",
+          "FontSize": "16"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Place on 3 vertically stacked keys: title, artist, details",
+      "UUID": "dev.krusna.ytmusic.songpanel",
+      "PropertyInspectorPath": "property_inspector/property_inspector.html"
     }
   ],
   "Name": "Youtube music plugin",
@@ -101,7 +121,7 @@
   "Icon": "images/pluginIcon",
   "Category": "Music",
   "CategoryIcon": "images/category/categoryIcon",
-  "Description": "Youtube music control app, works via api endpoints. Need enabled plugin \"Api server\"",
+  "Description": "Control the YouTube Music desktop app from your deck: play/pause, next, previous, like and dislike, with icons that follow the real player state (play/pause, liked), plus a Song Panel that shows the scrolling title, artist, views and progress across three stacked keys. Icon color is configurable. Needs the \"API Server\" plugin enabled in YouTube Music.",
   "CodePath": "dev.krusna.ytmusic",
   "URL": "https://www.elgato.com/gaming/stream-deck",
   "Version": "1.0",

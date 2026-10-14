@@ -1,8 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 	<meta charset="utf-8" />
-	<title>Server selection</title>
+	<title>YouTube Music settings</title>
 	<link rel="stylesheet" href="css/sdpi.css">
 	<link rel="stylesheet" href="css/property-inspector.css">
 </head>
@@ -10,7 +10,11 @@
 	<div class="sdpi-wrapper">
 		<div class="sdpi-item" id="port_value">
 			<div class="sdpi-item-label">API Port</div>
-			<input id="txtPort" class="sdpi-item-value" type="text" placeholder="26538" onchange="setSettings(event.target.value, 'Port')" />
+			<input id="txtPort" class="sdpi-item-value" type="text" placeholder="26538" onchange="setSetting('port', event.target.value)" />
+		</div>
+		<div class="sdpi-item" id="color_value">
+			<div class="sdpi-item-label">Icon color</div>
+			<input id="colAccent" class="sdpi-item-value" type="color" value="#E53935" onchange="setSetting('accentColor', event.target.value)" />
 		</div>
 	</div>
 	<script src="js/property-inspector.js"></script>

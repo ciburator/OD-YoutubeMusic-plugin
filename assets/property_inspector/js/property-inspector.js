@@ -1,61 +1,54 @@
-﻿// global websocket, used to communicate from/to Stream Deck software
-// as well as some info about our plugin, as sent by Stream Deck software 
+// global websocket, used to communicate from/to Stream Deck software
+// as well as some info about our plugin, as sent by Stream Deck software
 var websocket = null,
   uuid = null,
-  inInfo = null,
   actionInfo = {},
-  settingsModel = {
-	Port: "26538"
+  // flat settings: the plugin reads them as { port, accentColor }
+  settings = {
+	port: 26538,
+	accentColor: "#E53935"
   };
+
+function applySettings(received) {
+  if (!received) return;
+  if (received.port) settings.port = received.port;
+  if (received.accentColor) settings.accentColor = received.accentColor;
+  document.getElementById('txtPort').value = settings.port;
+  document.getElementById('colAccent').value = settings.accentColor;
+}
 
 function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
   uuid = inUUID;
   actionInfo = JSON.parse(inActionInfo);
-  inInfo = JSON.parse(inInfo);
   websocket = new WebSocket('ws://localhost:' + inPort);
 
-  //initialize values
-  if (actionInfo.payload.settings.settingsModel) {
-	settingsModel.Port = actionInfo.payload.settings.settingsModel.Port || "26538";
-  }
-
-  document.getElementById('txtPort').value = settingsModel.Port;
+  applySettings(actionInfo.payload.settings);
 
   websocket.onopen = function () {
-	var json = { event: inRegisterEvent, uuid: inUUID };
 	// register property inspector to Stream Deck
-	websocket.send(JSON.stringify(json));
-
+	websocket.send(JSON.stringify({ event: inRegisterEvent, uuid: inUUID }));
   };
 
   websocket.onmessage = function (evt) {
-	// Received message from Stream Deck
 	var jsonObj = JSON.parse(evt.data);
-	var sdEvent = jsonObj['event'];
-	switch (sdEvent) {
-	  case "didReceiveSettings":
-		if (jsonObj.payload.settings.settingsModel.Port) {
-		  settingsModel.Port = jsonObj.payload.settings.settingsModel.Port;
-		  document.getElementById('txtPort').value = settingsModel.Port;
-		}
-		break;
-	  default:
-		break;
+	if (jsonObj['event'] === "didReceiveSettings") {
+	  applySettings(jsonObj.payload.settings);
 	}
   };
 }
 
-const setSettings = (value, param) => {
+const setSetting = (param, value) => {
+  if (param === 'port') {
+	var port = parseInt(value, 10);
+	if (isNaN(port)) return;
+	value = port;
+  }
+  settings[param] = value;
   if (websocket) {
-	settingsModel[param] = value;
-	var json = {
+	websocket.send(JSON.stringify({
 	  "event": "setSettings",
 	  "context": uuid,
-	  "payload": {
-		"settingsModel": settingsModel
-	  }
-	};
-	websocket.send(JSON.stringify(json));
+	  "payload": settings
+	}));
   }
 };
-
